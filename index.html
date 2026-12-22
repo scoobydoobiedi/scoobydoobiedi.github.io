@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Andrei Dorofte, applied AI</title>
+<meta name="claude:search" content="Portfolio of Andrei Dorofte, a product and innovation leader in applied AI in London. The page opens on a bright yellow field with one very large sentence whose words draw thick orange attention lines to each other, then a large film of a chat assistant for a museum collection, a team of AI agents as a large flow diagram on blue, followed by builds, evals, start-up experience and known limitations.">
+<meta name="description" content="Andrei Dorofte builds AI products and runs a team of AI agents. First principles, product and applied AI for start-ups and frontier teams. London.">
+<meta property="og:title" content="Andrei Dorofte, applied AI">
+<meta property="og:description" content="The models have attention covered. I work out what to build, run the agents that build it and prove it works.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://scoobydoobiedi.github.io/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc917">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc917'/%3E%3Cpath d='M16 28C16 14 6 18 6 4M16 28C16 14 26 18 26 4' fill='none' stroke='%23ff6c3f' stroke-width='6'/%3E%3Cpath d='M16 28V4' stroke='%231d0f38' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preload" href="media/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body data-head="first">
+<a class="skip" href="#film">Skip to the film</a>
+
+<header class="hero wall">
+  <nav class="top" aria-label="Main">
+    <a class="name" href="#top" id="top">Andrei Dorofte</a>
+    <span class="links">
+      <a href="#film">Deploy</a>
+      <a href="#agents">Agents</a>
+      <a href="#startups">Start-ups</a>
+      <a href="#evals">Evals</a>
+      <a href="#builds">Builds</a>
+    </span>
+  </nav>
+
+  <div class="stage">
+    <h1 class="sentence" id="sentence">The models have attention covered. I work out what to build, run the agents that build it and prove it works.</h1>
+  </div>
+
+  <div class="under">
+    <div class="who">
+      <p><strong>Product and innovation leader in applied AI, London.</strong> I find the problem first. The model is usually the easier hire. Eleven years across start-ups and museums.<a class="fn" href="#fn1" id="ref1" aria-label="Footnote 1">1</a></p>
+      <a class="button watch" href="#filmv" id="watch">Watch the film, 55 seconds</a>
+    </div>
+    <div class="reader" data-js hidden>
+      <fieldset class="heads">
+        <legend>Attention head</legend>
+        <label><input type="radio" name="head-hero" value="first" checked><span>First principles</span></label>
+        <label><input type="radio" name="head-hero" value="product"><span>Product</span></label>
+        <label><input type="radio" name="head-hero" value="agents"><span>Agents</span></label>
+      </fieldset>
+      <p class="readout" id="readout" aria-live="polite"></p>
+    </div>
+    <p class="objlabel" data-js hidden><strong>Three attention heads.</strong> Pick a word to see what it attends to. The weights were set by hand, which is the only time I’ll recommend it.</p>
+  </div>
+</header>
+
+<main>
+<section class="deploy" id="film">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Museum data is a hard test for a deployed model. That’s why I picked it.</h2>
+      <div class="lede">
+        <p>Half a million records, plenty of quirks, and an audience that notices when an answer is wrong. <strong>Collections Chat</strong> lets anyone question a museum’s collection in plain English, and shows the records behind every answer. It’s live, as an independent project on The Met’s open data. No museum has adopted it yet.</p>
+      </div>
+    </div>
+    <figure class="film">
+      <video id="filmv" controls playsinline preload="none" poster="media/collections-chat.jpg" width="1280" height="720" aria-label="Collections Chat, a 55 second film with sound"><source src="media/collections-chat.mp4" type="video/mp4"></video>
+      <figcaption>55 seconds, with sound. Every dot is one of 504,013 records.</figcaption>
+    </figure>
+    <dl class="case">
+      <div><dt>The problem</dt><dd>Museums hold extraordinary data that only a few specialists can query. Everyone else has to know which specialist to ask.</dd></div>
+      <div><dt>The product call</dt><dd>An answer nobody can check is no use here. So each one comes with its evidence, and when the data can’t answer, it says so.</dd></div>
+      <div><dt>The launch bar</dt><dd>Set before the final test: if the small model landed within one held-out question of the big one, it shipped. It did, at about 1/25 of the cost.</dd></div>
+      <div><dt>The wider market</dt><dd>Swap paintings for orders, tickets or contracts. Every company has a database most of its own people can’t query.</dd></div>
+    </dl>
+    <article class="chat flip">
+      <div class="media">
+        <div class="trace" role="img" aria-label="The query returned 18 rows. The sentence said 20 paintings. The eval said pass.">
+          <p><span>Query</span><b>18 rows</b></p>
+          <p class="bad"><span>Sentence</span><b>“20 paintings”</b></p>
+          <p><span>Eval</span><b>Pass</b></p>
+        </div>
+        <p class="cap">Reconstructed. The eval did exactly what it was asked, which was the problem.</p>
+      </div>
+      <div class="text">
+        <h3>The SQL was right and the sentence was wrong</h3>
+        <p>Asked about Van Gogh, it found 18 paintings and wrote “20”. The eval passed it, because the eval was scoring the query. Grounding the query is half the job, and the other half is the half people read. Now the code does the counting and the model does the talking.</p>
+        <p><a href="https://www.linkedin.com/in/andrei-d-47b553286">Message me</a> for a demo and a walk through the code.</p>
+      </div>
+    </article>
+    <div class="sitters">
+      <h3>Same audience, different interface</h3>
+      <p><strong>Meet the Sitters</strong> is a 3D portrait gallery with a multimodal guide. It looks at the painting as well as reading the label, which is more than most visitors manage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="agents" id="agents">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Generation got cheap and my attention didn’t. This is where I spend it.</h2>
+      <div class="lede">
+        <p>I’m building a digital team of AI agents, and I work with it every day. It can make far more than anyone should ship, so it’s organised around the part that’s still expensive, which is judgement. The agents do the volume. I’m the rate limit, on purpose.</p>
+      </div>
+    </div>
+    <figure class="flowfig">
+      <!--FLOW-->
+<svg class="flow flow-h" viewBox="0 0 1184 500" role="img" aria-label="Flow diagram. My brief is copied to five isolated builds. A judge picks one as the base and grafts in ideas from three others. Adversarial agents attack it, only reproduced failures land, and fixes loop back to be re-run. Then I decide whether it ships."><path d="M10.0 218.0C128.8 218.0 128.8 74.0 226.0 74.0" fill="none" stroke="#aeb4ff" stroke-width="11.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M10.0 231.0C128.8 231.0 128.8 159.0 226.0 159.0" fill="none" stroke="#aeb4ff" stroke-width="11.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M10.0 244.0C128.8 244.0 128.8 244.0 226.0 244.0" fill="none" stroke="#aeb4ff" stroke-width="11.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M10.0 257.0C128.8 257.0 128.8 329.0 226.0 329.0" fill="none" stroke="#aeb4ff" stroke-width="11.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M10.0 270.0C128.8 270.0 128.8 414.0 226.0 414.0" fill="none" stroke="#aeb4ff" stroke-width="11.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M212.0 116.5L452.0 116.5" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M212.0 201.5L452.0 201.5" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M212.0 286.5L452.0 286.5" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M212.0 371.5L452.0 371.5" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M222.0 74.0L224.8 74.0L227.6 74.2L230.4 74.7L233.2 75.4L236.0 76.2L238.8 77.1L241.6 77.8L244.4 78.1L247.2 77.7L250.0 76.6L252.8 74.6L255.6 71.9L258.4 68.8L261.2 65.5L264.0 62.5L266.8 60.1L269.6 58.7L272.4 58.7L275.2 60.0L278.0 62.8L280.8 66.8L283.6 71.5L286.4 76.5L289.2 81.3L292.0 85.6L294.8 88.9L297.6 91.1L300.4 92.0L303.2 91.5L306.0 89.6L308.8 86.5L311.6 82.5L314.4 77.7L317.2 72.7L320.0 67.8L322.8 63.4L325.6 59.8L328.4 57.3L331.2 56.1L334.0 56.3L336.8 57.8L339.6 60.6L342.4 64.5L345.2 69.0L348.0 74.0L350.8 79.0L353.6 83.5L356.4 87.4L359.2 90.2L362.0 91.7L364.8 91.9L367.6 90.7L370.4 88.2L373.2 84.6L376.0 80.2L378.8 75.3L381.6 70.3L384.4 65.5L387.2 61.5L390.0 58.4L392.8 56.5L395.6 56.0L398.4 56.9L401.2 59.1L404.0 62.4L406.8 66.7L409.6 71.5L412.4 76.5L415.2 81.2L418.0 85.2L420.8 88.0L423.6 89.3L426.4 89.3L429.2 87.9L432.0 85.5L434.8 82.5L437.6 79.2L440.4 76.1L443.2 73.4L446.0 71.4L448.8 70.3L451.6 69.9L454.4 70.2L457.2 70.9L460.0 71.8L462.8 72.6L465.6 73.3L468.4 73.8L471.2 74.0L474.0 74.0" fill="none" stroke="#ffb0c8" stroke-width="14.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M222.0 159.0L224.8 159.0L227.6 159.0L230.4 159.2L233.2 159.3L236.0 159.6L238.8 160.1L241.6 160.6L244.4 161.3L247.2 162.1L250.0 163.0L252.8 164.0L255.6 165.1L258.4 166.3L261.2 167.5L264.0 168.6L266.8 169.8L269.6 170.8L272.4 171.8L275.2 172.6L278.0 173.3L280.8 173.7L283.6 174.0L286.4 174.0L289.2 173.9L292.0 173.8L294.8 173.6L297.6 173.3L300.4 172.9L303.2 172.5L306.0 172.0L308.8 171.4L311.6 170.8L314.4 170.1L317.2 169.4L320.0 168.6L322.8 167.8L325.6 166.9L328.4 166.0L331.2 165.1L334.0 164.1L336.8 163.1L339.6 162.1L342.4 161.1L345.2 160.0L348.0 159.0L350.8 158.0L353.6 156.9L356.4 155.9L359.2 154.9L362.0 153.9L364.8 152.9L367.6 152.0L370.4 151.1L373.2 150.2L376.0 149.4L378.8 148.6L381.6 147.9L384.4 147.2L387.2 146.6L390.0 146.0L392.8 145.5L395.6 145.1L398.4 144.7L401.2 144.4L404.0 144.2L406.8 144.1L409.6 144.0L412.4 144.0L415.2 144.3L418.0 144.7L420.8 145.4L423.6 146.2L426.4 147.2L429.2 148.2L432.0 149.4L434.8 150.5L437.6 151.7L440.4 152.9L443.2 154.0L446.0 155.0L448.8 155.9L451.6 156.7L454.4 157.4L457.2 157.9L460.0 158.4L462.8 158.7L465.6 158.8L468.4 159.0L471.2 159.0L474.0 159.0" fill="none" stroke="#ffc917" stroke-width="26.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M222.0 244.0C262.0 244.0 270.0 260.0 310.0 260.0L352.0 260.0C364.7 260.0 375.0 249.7 375.0 237.0C375.0 224.3 364.7 214.0 352.0 214.0C339.3 214.0 329.0 224.3 329.0 237.0C329.0 249.7 339.3 260.0 352.0 260.0L394.0 260.0C432.0 260.0 436.0 244.0 474.0 244.0" fill="none" stroke="#8fd6f5" stroke-width="13.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M222.0 329.0L270.0 329.0L270.0 309.0L325.0 309.0L325.0 349.0L385.0 349.0L385.0 329.0L474.0 329.0" fill="none" stroke="#83e0ae" stroke-width="16.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M222.0 414.0C262.0 414.0 262.0 380.0 296.0 380.0C350.0 380.0 348.0 440.0 396.0 440.0C434.0 440.0 430.0 414.0 474.0 414.0" fill="none" stroke="#ff9f57" stroke-width="20.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M470.0 146.0C560.0 146.0 560.0 213.0 660.0 213.0L2400.0 213.0L2400.0 275.0L660.0 275.0C560.0 275.0 560.0 172.0 470.0 172.0Z" fill="#ffc917"/><path d="M474.0 74.0C573.0 74.0 573.0 227.0 672.0 227.0L2400.0 227.0" fill="none" stroke="#ffb0c8" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M474.0 244.0C573.0 244.0 573.0 247.0 672.0 247.0L2400.0 247.0" fill="none" stroke="#8fd6f5" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M474.0 414.0C573.0 414.0 573.0 263.0 672.0 263.0L2400.0 263.0" fill="none" stroke="#ff9f57" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="round"/><path d="M478.0 38.0L478.0 450.0" fill="none" stroke="#aeb4ff" stroke-width="14.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M727.2 212.0L753.6 212.0L749.0 250.0L735.0 250.0Z" fill="#2427c4"/><path d="M715.0 94.0L753.0 94.0L745.0 243.0L739.0 243.0Z" fill="#ff5436"/><path d="M781.0 94.0L819.0 94.0L803.0 187.0L797.0 187.0Z" fill="none" stroke="#ff8a70" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M846.4 212.0L872.8 212.0L865.0 250.0L851.0 250.0Z" fill="#2427c4"/><path d="M847.0 94.0L885.0 94.0L861.0 243.0L855.0 243.0Z" fill="#ff5436"/><path d="M752.0 386.0L790.0 386.0L777.0 301.0L771.0 301.0Z" fill="none" stroke="#ff8a70" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M819.2 276.0L846.0 276.0L839.0 238.0L825.0 238.0Z" fill="#2427c4"/><path d="M816.0 386.0L854.0 386.0L835.0 245.0L829.0 245.0Z" fill="#ff5436"/><path d="M906.0 285.0C906.0 490.0 716.0 490.0 716.0 302.0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M706.0 306.0L716.0 286.0L726.0 306.0Z" fill="#fff"/><path d="M9.0 38.0L9.0 450.0" fill="none" stroke="#fff" stroke-width="18.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M953.0 38.0L953.0 450.0" fill="none" stroke="#fff" stroke-width="18.0" stroke-linecap="butt" stroke-linejoin="round"/><text x="0.0" y="20.0" fill="#fff" font-weight="750" text-anchor="start">Me</text><text x="944.0" y="20.0" fill="#fff" font-weight="750" text-anchor="start">Me again</text><text x="236.0" y="20.0" fill="#fff" font-weight="500" text-anchor="start">Same brief, no peeking</text><text x="472.0" y="20.0" fill="#fff" font-weight="500" text-anchor="start">Judge</text><text x="708.0" y="20.0" fill="#fff" font-weight="500" text-anchor="start">Reproduced, or it</text><text x="708.0" y="39.0" fill="#fff" font-weight="500" text-anchor="start">doesn’t count</text><text x="708.0" y="490.0" fill="#fff" font-weight="500" text-anchor="start">Fix, then re-run every one</text><text x="598.0" y="374.0" fill="#fff" font-weight="500" text-anchor="start">Best ideas</text><text x="598.0" y="394.0" fill="#fff" font-weight="500" text-anchor="start">of the losers</text></svg>
+<svg class="flow flow-v" viewBox="0 -26 340 866" role="img" aria-label="Flow diagram. My brief is copied to five isolated builds. A judge picks one as the base and grafts in ideas from three others. Adversarial agents attack it, only reproduced failures land, and fixes loop back to be re-run. Then I decide whether it ships."><path d="M149.7 8.0C149.7 103.0 38.8 103.0 38.8 180.8" fill="none" stroke="#aeb4ff" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/><path d="M159.7 8.0C159.7 103.0 104.2 103.0 104.2 180.8" fill="none" stroke="#aeb4ff" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/><path d="M169.7 8.0C169.7 103.0 169.7 103.0 169.7 180.8" fill="none" stroke="#aeb4ff" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/><path d="M179.7 8.0C179.7 103.0 235.2 103.0 235.2 180.8" fill="none" stroke="#aeb4ff" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/><path d="M189.7 8.0C189.7 103.0 300.6 103.0 300.6 180.8" fill="none" stroke="#aeb4ff" stroke-width="9.2" stroke-linecap="butt" stroke-linejoin="round"/><path d="M71.5 169.6L71.5 361.6" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M137.0 169.6L137.0 361.6" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M202.4 169.6L202.4 361.6" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M267.9 169.6L267.9 361.6" fill="none" stroke="#7f86f2" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M38.8 177.6L38.8 179.8L39.0 182.1L39.3 184.3L39.8 186.6L40.5 188.8L41.2 191.0L41.8 193.3L42.0 195.5L41.7 197.8L40.8 200.0L39.3 202.2L37.2 204.5L34.8 206.7L32.3 209.0L29.9 211.2L28.1 213.4L27.0 215.7L27.0 217.9L28.1 220.2L30.2 222.4L33.2 224.6L36.9 226.9L40.7 229.1L44.4 231.4L47.7 233.6L50.3 235.8L52.0 238.1L52.7 240.3L52.2 242.6L50.8 244.8L48.4 247.0L45.3 249.3L41.7 251.5L37.8 253.8L34.1 256.0L30.7 258.2L27.9 260.5L25.9 262.7L25.0 265.0L25.2 267.2L26.3 269.4L28.5 271.7L31.5 273.9L35.0 276.2L38.8 278.4L42.6 280.6L46.1 282.9L49.1 285.1L51.3 287.4L52.4 289.6L52.6 291.8L51.7 294.1L49.7 296.3L46.9 298.6L43.5 300.8L39.8 303.0L35.9 305.3L32.3 307.5L29.2 309.8L26.8 312.0L25.4 314.2L24.9 316.5L25.6 318.7L27.3 321.0L29.9 323.2L33.2 325.4L36.9 327.7L40.7 329.9L44.4 332.2L47.4 334.4L49.5 336.6L50.6 338.9L50.6 341.1L49.5 343.4L47.7 345.6L45.3 347.8L42.8 350.1L40.4 352.3L38.3 354.6L36.8 356.8L35.9 359.0L35.6 361.3L35.8 363.5L36.4 365.8L37.1 368.0L37.8 370.2L38.3 372.5L38.6 374.7L38.8 377.0L38.8 379.2" fill="none" stroke="#ffb0c8" stroke-width="11.2" stroke-linecap="butt" stroke-linejoin="round"/><path d="M104.2 177.6L104.3 179.8L104.3 182.1L104.4 184.3L104.5 186.6L104.7 188.8L105.1 191.0L105.5 193.3L106.0 195.5L106.6 197.8L107.3 200.0L108.1 202.2L109.0 204.5L109.9 206.7L110.8 209.0L111.7 211.2L112.5 213.4L113.4 215.7L114.1 217.9L114.7 220.2L115.2 222.4L115.6 224.6L115.8 226.9L115.8 229.1L115.7 231.4L115.6 233.6L115.5 235.8L115.2 238.1L115.0 240.3L114.6 242.6L114.3 244.8L113.8 247.0L113.4 249.3L112.8 251.5L112.3 253.8L111.7 256.0L111.0 258.2L110.4 260.5L109.7 262.7L108.9 265.0L108.2 267.2L107.4 269.4L106.7 271.7L105.9 273.9L105.1 276.2L104.2 278.4L103.4 280.6L102.6 282.9L101.8 285.1L101.1 287.4L100.3 289.6L99.6 291.8L98.8 294.1L98.1 296.3L97.5 298.6L96.8 300.8L96.2 303.0L95.7 305.3L95.1 307.5L94.7 309.8L94.2 312.0L93.9 314.2L93.5 316.5L93.3 318.7L93.0 321.0L92.9 323.2L92.8 325.4L92.7 327.7L92.7 329.9L92.9 332.2L93.3 334.4L93.8 336.6L94.4 338.9L95.1 341.1L96.0 343.4L96.8 345.6L97.7 347.8L98.6 350.1L99.5 352.3L100.4 354.6L101.2 356.8L101.9 359.0L102.5 361.3L103.0 363.5L103.4 365.8L103.8 368.0L104.0 370.2L104.1 372.5L104.2 374.7L104.2 377.0L104.2 379.2" fill="none" stroke="#ffc917" stroke-width="20.8" stroke-linecap="butt" stroke-linejoin="round"/><path d="M169.7 177.6C169.7 209.6 182.0 216.0 182.0 248.0L182.0 281.6C182.0 291.8 174.1 300.0 164.3 300.0C154.5 300.0 146.6 291.8 146.6 281.6C146.6 271.4 154.5 263.2 164.3 263.2C174.1 263.2 182.0 271.4 182.0 281.6L182.0 315.2C182.0 345.6 169.7 348.8 169.7 379.2" fill="none" stroke="#8fd6f5" stroke-width="10.4" stroke-linecap="butt" stroke-linejoin="round"/><path d="M235.2 177.6L235.2 216.0L219.8 216.0L219.8 260.0L250.6 260.0L250.6 308.0L235.2 308.0L235.2 379.2" fill="none" stroke="#83e0ae" stroke-width="12.8" stroke-linecap="butt" stroke-linejoin="round"/><path d="M300.6 177.6C300.6 209.6 274.4 209.6 274.4 236.8C274.4 280.0 320.6 278.4 320.6 316.8C320.6 347.2 300.6 344.0 300.6 379.2" fill="none" stroke="#ff9f57" stroke-width="16.0" stroke-linecap="butt" stroke-linejoin="round"/><path d="M94.2 376.0C94.2 448.0 145.8 448.0 145.8 528.0L145.8 840.0L193.6 840.0L193.6 528.0C193.6 448.0 114.3 448.0 114.3 376.0Z" fill="#ffc917"/><path d="M38.8 379.2C38.8 458.4 156.6 458.4 156.6 537.6L156.6 840.0" fill="none" stroke="#ffb0c8" stroke-width="6.8" stroke-linecap="butt" stroke-linejoin="round"/><path d="M169.7 379.2C169.7 458.4 172.0 458.4 172.0 537.6L172.0 840.0" fill="none" stroke="#8fd6f5" stroke-width="6.8" stroke-linecap="butt" stroke-linejoin="round"/><path d="M300.6 379.2C300.6 458.4 184.3 458.4 184.3 537.6L184.3 840.0" fill="none" stroke="#ff9f57" stroke-width="6.8" stroke-linecap="butt" stroke-linejoin="round"/><path d="M11.1 382.4L328.3 382.4" fill="none" stroke="#aeb4ff" stroke-width="11.2" stroke-linecap="butt" stroke-linejoin="round"/><path d="M145.1 581.7L145.1 602.9L174.3 599.2L174.3 588.0Z" fill="#2427c4"/><path d="M54.2 572.0L54.2 602.4L168.9 596.0L168.9 591.2Z" fill="#ff5436"/><path d="M54.2 624.8L54.2 655.2L125.8 642.4L125.8 637.6Z" fill="none" stroke="#ff8a70" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M145.1 677.1L145.1 698.3L174.3 692.0L174.3 680.8Z" fill="#2427c4"/><path d="M54.2 677.6L54.2 708.0L168.9 688.8L168.9 684.0Z" fill="#ff5436"/><path d="M279.0 601.6L279.0 632.0L213.6 621.6L213.6 616.8Z" fill="none" stroke="#ff8a70" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M194.3 655.4L194.3 676.8L165.1 671.2L165.1 660.0Z" fill="#2427c4"/><path d="M279.0 652.8L279.0 683.2L170.5 668.0L170.5 663.2Z" fill="#ff5436"/><path d="M201.3 724.8C359.1 724.8 359.1 572.8 214.4 572.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="round"/><path d="M217.4 564.8L202.0 572.8L217.4 580.8Z" fill="#fff"/><path d="M11.1 7.2L328.3 7.2" fill="none" stroke="#fff" stroke-width="14.4" stroke-linecap="butt" stroke-linejoin="round"/><path d="M11.1 762.4L328.3 762.4" fill="none" stroke="#fff" stroke-width="14.4" stroke-linecap="butt" stroke-linejoin="round"/><text x="8.0" y="-9.0" fill="#fff" font-weight="750" text-anchor="start">Me</text><text x="8.0" y="746.2" fill="#fff" font-weight="750" text-anchor="start">Me again</text><text x="192.8" y="409.4" fill="#fff" font-weight="500" text-anchor="start">Judge</text><text x="331.4" y="482.0" fill="#fff" font-weight="500" text-anchor="end">Best ideas</text><text x="331.4" y="500.0" fill="#fff" font-weight="500" text-anchor="end">of the losers</text><text x="8.0" y="540.0" fill="#fff" font-weight="500" text-anchor="start">Reproduced,</text><text x="8.0" y="558.0" fill="#fff" font-weight="500" text-anchor="start">or it doesn’t count</text><text x="331.4" y="745.8" fill="#fff" font-weight="500" text-anchor="end">Fix, then re-run</text></svg>
+<!--/FLOW-->
+      <figcaption>White is me. A schematic, not a trace.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><h3>Brief</h3><p>I write the brief and the rubric before anything is built. Fan out a vague brief and you get the same vagueness, in parallel.</p></li>
+      <li><h3>Fan out</h3><p>Several agents build the same thing from the same brief. They can’t see each other, so nobody settles early on the first plausible answer.</p></li>
+      <li><h3>Judge and graft</h3><p>A judge scores every version against the rubric. One becomes the base, and the best ideas from the rest are grafted in.</p></li>
+      <li><h3>Break</h3><p>Fresh agents with no stake in the design are told to break it. A finding counts only if running it reproduces the failure.</p></li>
+      <li><h3>Ship</h3><p>Every failure gets fixed and every reproduction gets run again. Then I decide whether it goes out.</p></li>
+    </ol>
+    <div class="proof">
+      <p>In one build, the review found that closing the tab lost the note you had just written. No demo would have shown that, because nobody closes the tab in a demo. All 11 reproduced failures on that build were fixed and re-run.</p>
+      <p>This page was made the same way: competing versions from one brief, the best ideas grafted into one, then a fresh agent told to break it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="startups" data-head="first">
+  <div class="wrap">
+    <h2>A start-up runs on very little attention. I’m careful with it.</h2>
+    <dl class="rules skills">
+      <div><dt>First principles</dt><dd>I ask what has to be true for this to work, then find the cheapest way to check. At Barnebys that meant going back to the business model and redefining the company’s core measures around it.</dd></div>
+      <div><dt>Product</dt><dd>I’ve owned the roadmap, backlog and priorities for platforms with 5M+ users, and I’ve started from a conversation with a CEO and nothing else. The question is the same: what do we build next, and how will we know?</dd></div>
+      <div><dt>Applied AI</dt><dd>Python on model APIs, multimodal pipelines, text-to-SQL, evals, and coding agents working to a spec I wrote.</dd></div>
+    </dl>
+
+    <div class="intro cvintro">
+      <h3 class="big">One CV, read by three heads</h3>
+      <div class="lede" data-js hidden>
+        <fieldset class="heads">
+          <legend>Read it as</legend>
+          <label><input type="radio" name="head-cv" value="first" checked><span>First principles</span></label>
+          <label><input type="radio" name="head-cv" value="product"><span>Product</span></label>
+          <label><input type="radio" name="head-cv" value="agents"><span>Applied AI</span></label>
+        </fieldset>
+        <p class="hint" id="cvread" aria-live="polite">The fuller the highlight, the more weight that head gives it.</p>
+      </div>
+    </div>
+    <div class="cv">
+      <article>
+        <h3>Barnebys</h3><p class="when">Digital Product Lead, 2023 to 2025</p>
+        <p class="what">A global marketplace with <mark data-p=".6">5M+ users</mark> in six language markets. I worked out that <mark data-a="1" data-p=".3">language was what limited international listings</mark>, shaped the strategy and requirements for <mark data-g="1" data-p=".5">AI translation on the OpenAI API</mark>, and worked with the engineers who built it through to launch. I drove <mark data-p="1">20% traffic growth</mark> through analytics, SEO and A/B testing. Retention had been falling; new features and a better algorithm <mark data-p=".8" data-a=".4">stopped the decline while sign-ups grew</mark>.</p>
+      </article>
+      <article>
+        <h3>Safer Industries</h3><p class="when">AI Project Developer, 2025</p>
+        <p class="what">From <mark data-p=".8" data-a=".4">an idea with the CEO</mark> to a working prototype in <mark data-p="1">three months</mark>. I wrote the requirements and <mark data-g="1">built it in Python on the OpenAI API</mark>: a model that looks at an image, recognises what’s in it and files it. The bet was that <mark data-a="1" data-g=".5">one pipeline could handle very different image collections</mark>, so we tested it on commercial, private and institutional ones.</p>
+      </article>
+      <article>
+        <h3>National Portrait Gallery</h3><p class="when">2026 to now</p>
+        <p class="what">I started the Digital Innovation Programme <mark data-a="1" data-p=".6">with no existing remit</mark> and have built around <mark data-g="1" data-p=".5">10 working AI prototypes</mark>. I also help lead a technology transformation across <mark data-p=".9">10+ departments</mark>, none of which report to me. It’s an alignment problem, with calendars.</p>
+      </article>
+      <article>
+        <h3>Alan Turing Institute</h3>
+        <p class="what">I’ve joined the <mark data-g="1" data-p=".6" data-a=".3">AI Deployment Studio</mark>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="evals" id="evals">
+  <div class="wrap">
+    <div class="intro">
+      <h2>The lesser of two evals</h2>
+      <div class="lede">
+        <p>Collections Chat had two candidate models. The small one shipped, on a rule written down before the final run.</p>
+        <p>Now I’m doing it properly, with Claude, GPT, Gemini and Grok on tasks from how I really use them. I had opinions about all four. Some of them were taste.</p>
+      </div>
+    </div>
+    <dl class="rules">
+      <div><dt>The hypotheses go first</dt><dd>Preregistered before any run, so the story can’t be fitted to the scores afterwards.</dd></div>
+      <div><dt>The judge stands trial</dt><dd>It scores blind, and then its own scores are tested against mine.</dd></div>
+      <div><dt>Every attempt has to pass</dt><dd>Agents are scored on pass<sup>k</sup>. pass@k measures the demo.</dd></div>
+      <div><dt>Safety fails in two directions</dt><dd>Refusing a reasonable request counts against a model, and so does folding on a bad one.</dd></div>
+      <div><dt>Inconclusive is a finding</dt><dd>If the intervals overlap, that is the word the report uses.</dd></div>
+      <div><dt>No results yet</dt><dd>It’s in progress. They’ll go here when they exist, flattering or otherwise.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="builds" id="builds">
+  <div class="wrap">
+    <h2>Things I built to find something out</h2>
+
+    <article class="chat">
+      <div class="media">
+        <svg class="sorter" viewBox="0 0 740 440" role="img" aria-label="A jumbled pile of ten images on the left. On the right they are sorted into one talk, one book and one article. A photo of a coffee is kept with the talk."><rect width="740" height="440" fill="#2427c4"/><g transform="translate(65 91) rotate(-19)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#8fd6f5" stroke="#2427c4" stroke-width="3"/><path d="M-26 -13H8M-26 0H22M-26 12H-2" stroke="#1d0f38" stroke-width="5"/></g><g transform="translate(149 94) rotate(29)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffb0c8" stroke="#2427c4" stroke-width="3"/><path d="M-26 -16H26" stroke="#1d0f38" stroke-width="7"/><path d="M-26 1H26M-26 13H10" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(198 84) rotate(-24)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffc917" stroke="#2427c4" stroke-width="3"/><path d="M0 -20V20M-28 -10H-9M-28 2H-9M9 -10H28M9 2H28" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(58 172) rotate(5)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#8fd6f5" stroke="#2427c4" stroke-width="3"/><path d="M-26 -13H8M-26 0H22M-26 12H-2" stroke="#1d0f38" stroke-width="5"/></g><g transform="translate(150 161) rotate(-4)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffc917" stroke="#2427c4" stroke-width="3"/><path d="M0 -20V20M-28 -10H-9M-28 2H-9M9 -10H28M9 2H28" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(210 177) rotate(14)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ff9f57" stroke="#2427c4" stroke-width="3"/><path d="M-15 -11H11V8Q11 16 3 16H-7Q-15 16 -15 8Z" fill="#fff"/><path d="M11 -6Q23 -5 20 4Q17 9 11 7" fill="none" stroke="#fff" stroke-width="4"/></g><g transform="translate(66 243) rotate(-19)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffb0c8" stroke="#2427c4" stroke-width="3"/><path d="M-26 -16H26" stroke="#1d0f38" stroke-width="7"/><path d="M-26 1H26M-26 13H10" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(134 244) rotate(-29)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#8fd6f5" stroke="#2427c4" stroke-width="3"/><path d="M-26 -13H8M-26 0H22M-26 12H-2" stroke="#1d0f38" stroke-width="5"/></g><g transform="translate(214 246) rotate(2)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffc917" stroke="#2427c4" stroke-width="3"/><path d="M0 -20V20M-28 -10H-9M-28 2H-9M9 -10H28M9 2H28" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(64 321) rotate(7)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffb0c8" stroke="#2427c4" stroke-width="3"/><path d="M-26 -16H26" stroke="#1d0f38" stroke-width="7"/><path d="M-26 1H26M-26 13H10" stroke="#1d0f38" stroke-width="4"/></g><path d="M272 220H326" stroke="#fff" stroke-width="7"/><path d="M322 204L346 220L322 236Z" fill="#fff"/><text x="372" y="56">One talk</text><g transform="translate(412 98) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#8fd6f5" stroke="#2427c4" stroke-width="3"/><path d="M-26 -13H8M-26 0H22M-26 12H-2" stroke="#1d0f38" stroke-width="5"/></g><g transform="translate(496 98) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#8fd6f5" stroke="#2427c4" stroke-width="3"/><path d="M-26 -13H8M-26 0H22M-26 12H-2" stroke="#1d0f38" stroke-width="5"/></g><g transform="translate(580 98) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ff9f57" stroke="#2427c4" stroke-width="3"/><path d="M-15 -11H11V8Q11 16 3 16H-7Q-15 16 -15 8Z" fill="#fff"/><path d="M11 -6Q23 -5 20 4Q17 9 11 7" fill="none" stroke="#fff" stroke-width="4"/></g><g transform="translate(664 98) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#8fd6f5" stroke="#2427c4" stroke-width="3"/><path d="M-26 -13H8M-26 0H22M-26 12H-2" stroke="#1d0f38" stroke-width="5"/></g><text x="372" y="188">One book</text><g transform="translate(412 230) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffc917" stroke="#2427c4" stroke-width="3"/><path d="M0 -20V20M-28 -10H-9M-28 2H-9M9 -10H28M9 2H28" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(496 230) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffc917" stroke="#2427c4" stroke-width="3"/><path d="M0 -20V20M-28 -10H-9M-28 2H-9M9 -10H28M9 2H28" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(580 230) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffc917" stroke="#2427c4" stroke-width="3"/><path d="M0 -20V20M-28 -10H-9M-28 2H-9M9 -10H28M9 2H28" stroke="#1d0f38" stroke-width="4"/></g><text x="372" y="320">One article</text><g transform="translate(412 362) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffb0c8" stroke="#2427c4" stroke-width="3"/><path d="M-26 -16H26" stroke="#1d0f38" stroke-width="7"/><path d="M-26 1H26M-26 13H10" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(496 362) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffb0c8" stroke="#2427c4" stroke-width="3"/><path d="M-26 -16H26" stroke="#1d0f38" stroke-width="7"/><path d="M-26 1H26M-26 13H10" stroke="#1d0f38" stroke-width="4"/></g><g transform="translate(580 362) rotate(0)"><rect x="-39.0" y="-29.0" width="78" height="58" fill="#ffb0c8" stroke="#2427c4" stroke-width="3"/><path d="M-26 -16H26" stroke="#1d0f38" stroke-width="7"/><path d="M-26 1H26M-26 13H10" stroke="#1d0f38" stroke-width="4"/></g></svg>
+        <p class="cap">A drawing. The coffee was in the middle of the talk, so it stays with the talk.</p>
+      </div>
+      <div class="text">
+        <h3>Your camera roll is a second brain with no index</h3>
+        <p>People photograph slides, book pages and screenshots so they don’t have to remember them, and then can’t find them. <strong>Photo Sorter</strong> is a Mac app that reads the whole pile, works out which images belong together, and lets you ask for “that job offer from last summer”. Matches are made on meaning, and each one comes with its reason.</p>
+        <p>The interesting decisions were about restraint. Location groups photos on the device and is never sent to the model. You see the cost before anything is spent, and no image is read twice. When you correct a category, the next scan is shown the correction. A new model or prompt gets scored on a golden set before I switch to it.</p>
+        <p>It grew out of a prototype I made at a start-up in 2025. This one is my own, rebuilt from scratch in 2026.</p>
+      </div>
+    </article>
+
+    <article class="spatial">
+      <div class="text">
+        <h3>Chat is one interface for a model, and probably not the last</h3>
+        <p>So I built two second brains you can move around in, in Three.js, with a model living inside each one. I wanted to know what changes when an assistant is somewhere you go.</p>
+      </div>
+      <figure>
+        <div class="loop"><video controls muted loop playsinline preload="none" poster="media/lantern.jpg" width="1200" height="674" aria-label="Lantern study: labelled crystals floating around a small island, joined by threads of light"><source src="media/lantern.mp4" type="video/mp4"></video></div>
+        <figcaption><strong>Lantern study.</strong> Every crystal is a note, every thread is a link, and you can ask the model at the centre about all of it.</figcaption>
+      </figure>
+      <figure>
+        <div class="loop"><video controls muted loop playsinline preload="none" poster="media/canopy.jpg" width="1200" height="674" aria-label="Canopy lab: a round treehouse with notes on stands and an owl at the centre"><source src="media/canopy.mp4" type="video/mp4"></video></div>
+        <figcaption><strong>Canopy lab.</strong> A treehouse for interview practice. The owl reads your notes, then asks the questions.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="limits" id="limitations">
+  <div class="wrap">
+    <h2>Known limitations</h2>
+    <dl>
+      <div><dt>Asks how we’ll know it worked before agreeing to build it.</dt><dd>Can present as latency.</dd></div>
+      <div><dt>Will not round an overlapping interval up to a win.</dt><dd>Rewording the prompt has no effect.</dd></div>
+      <div><dt>Single-threaded.</dt><dd>Parallelism is handled by the agents.</dd></div>
+      <div><dt>Not rated for hand-written CUDA.</dt><dd>For kernels, hire someone who enjoys them. Then sit us next to each other.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="end wall" id="contact">
+  <div class="wrap">
+    <h2>Thank you for your attention. I know it doesn’t scale.</h2>
+    <p class="ask">I want to work with people building frontier AI, or in a start-up small enough that product, evals and deployment are all the same job.</p>
+    <a class="button" href="https://www.linkedin.com/in/andrei-d-47b553286">Message me on LinkedIn</a>
+    <p class="small" id="fn1"><a href="#ref1" aria-label="Back to the text">1</a> Pre-trained on history of art and museum collections. It generalised.</p>
+    <p class="small tight">Collections Chat, Meet the Sitters, Photo Sorter, Lantern study, Canopy lab and the model evals are independent projects, not projects of any employer. Collections Chat uses The Met Open Access data (CC0), modified, and is not affiliated with or endorsed by The Met.</p>
+  </div>
+</footer>
+</body>
+</html>

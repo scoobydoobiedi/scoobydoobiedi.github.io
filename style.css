@@ -108,7 +108,7 @@ video{display:block;width:100%;height:auto;background:#141b4a}
 .spatial h3,.sitters h3{font-size:clamp(28px,2.9vw,44px);line-height:1.06}
 .loop,.cover{position:relative}
 /* the drawing is the film's cover, and shows through until the first frame arrives */
-.cover{aspect-ratio:16/9;background:var(--blue)}
+.cover{aspect-ratio:16/9;background:var(--blue);cursor:pointer}
 .cover svg,.cover video{position:absolute;inset:0;width:100%;height:100%}
 .cover video{background:none}
 .loop video{aspect-ratio:1200/670;object-fit:cover}

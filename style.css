@@ -101,6 +101,7 @@ a:hover{text-decoration-thickness:.16em}
 .builds .text p+p,.builds h3+p{margin-top:14px}
 video{display:block;width:100%;height:auto;background:#141b4a}
 .chat{display:grid;grid-template-columns:7fr 5fr;gap:28px var(--gap);margin-top:clamp(36px,4.4vw,64px);align-items:start}
+#photo-sorter{scroll-margin-top:24px}
 .chat h3{font-size:clamp(28px,2.9vw,44px);line-height:1.06}
 .spatial{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--gap);margin-top:clamp(64px,8vw,120px)}
 .spatial .text{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}

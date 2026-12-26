@@ -109,13 +109,17 @@ video{display:block;width:100%;height:auto;background:#141b4a}
 .spatial h3,.sitters h3{font-size:clamp(28px,2.9vw,44px);line-height:1.06}
 .loop,.cover{position:relative}
 /* the drawing is the film's cover, and shows through until the first frame arrives */
-.cover{aspect-ratio:16/9;background:var(--blue);cursor:pointer}
+.cover{aspect-ratio:16/9;background:var(--blue);cursor:pointer;overflow:hidden;--b:48px}
 .cover svg,.cover video{position:absolute;inset:0;width:100%;height:100%}
 .cover video{background:none}
+/* Lily leans over the button (--b is its height); the image's paws start 88.3% of the way down */
+.peek{position:absolute;width:22%;right:-2%;bottom:var(--b);transform:translateY(11.7%);pointer-events:none}
+.cover video:not([hidden])~.peek{display:none}
 .loop video{aspect-ratio:1200/670;object-fit:cover}
 .chat figure{margin-top:clamp(16px,1.6vw,24px)}
 img{display:block;width:100%;height:auto}
 .loop button,.cover button{position:absolute;right:0;bottom:0;font:600 16px/1 Commissioner,sans-serif;color:#fff;background:var(--ink);border:0;padding:14px 18px;cursor:pointer}
+.cover button{padding-top:18px}
 .loop button:focus-visible,.cover button:focus-visible{outline-color:#fff;outline-offset:-6px}
 figcaption{margin-top:12px;max-width:34em}
 .sitters{display:grid;grid-template-columns:1fr 1fr;gap:16px var(--gap);margin-top:clamp(64px,8vw,120px);align-items:start}
@@ -170,8 +174,8 @@ mark{color:inherit;background:linear-gradient(var(--wall),var(--wall)) no-repeat
 .limits dt{font-weight:700;font-size:clamp(23px,2.3vw,35px);line-height:1.14;max-width:22em}
 .limits dd{font-size:clamp(18px,1.5vw,22px);line-height:1.4;max-width:28em}
 
+@media (max-width:1240px){.cover button span{display:none}}
 @media (max-width:999px){
-  .cover button span{display:none}
   .flow-h{display:none}
   .flow-v{display:block;max-width:440px;font-size:15px}
   .steps{grid-template-columns:1fr;gap:26px;max-width:36em}
@@ -197,7 +201,8 @@ mark{color:inherit;background:linear-gradient(var(--wall),var(--wall)) no-repeat
   .sentence{font-size:clamp(39px,12.1vw,80px);line-height:1.12}
   .stage{align-items:flex-start;padding-top:22px}
   .loop button{padding:15px 18px}
-  .cover button{padding:15px 14px}
+  .cover button{padding:18px 14px 14px}
+  .cover{--b:48px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -209,4 +214,4 @@ mark{color:inherit;background:linear-gradient(var(--wall),var(--wall)) no-repeat
   mark{color:var(--ink);background:linear-gradient(var(--wall),var(--wall)) no-repeat 0 100%/100% calc(var(--w,0)*100%) #fff}
   .sentence svg{display:none}
 }
-@media print{.sentence svg,.loop button,.cover button{display:none}}
+@media print{.sentence svg,.loop button,.cover button,.peek{display:none}}

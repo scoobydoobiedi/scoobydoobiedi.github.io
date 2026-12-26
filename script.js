@@ -206,6 +206,19 @@
     v.focus({ preventScroll: true });
   });
 
+  /* ---------- Photo Sorter: the drawing is the cover, and the film starts only when asked ---------- */
+  const dog = document.getElementById('dogv'), dogPlay = dog.parentElement.querySelector('button');
+  dogPlay.addEventListener('click', () => {
+    dog.hidden = false;
+    dogPlay.hidden = true;
+    dog.play().catch(() => {});   // the player's own controls remain if this is refused
+    dog.focus({ preventScroll: true });
+  });
+
+  /* two films with sound: starting one pauses the other */
+  const films = [document.getElementById('filmv'), dog];
+  films.forEach(v => v.addEventListener('play', () => films.forEach(o => o !== v && o.pause())));
+
   /* ---------- silent loops: play in view, always pausable ---------- */
   document.querySelectorAll('.loop').forEach(box => {
     const v = box.querySelector('video');

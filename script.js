@@ -451,14 +451,17 @@
   const lily = document.querySelector('img.lily'), pet = document.createElement('button');
   pet.type = 'button'; pet.className = 'lily'; pet.setAttribute('aria-label', 'Pet Lily');
   lily.before(pet); lily.classList.remove('lily'); lily.alt = ''; pet.append(lily);
-  pet.addEventListener('click', () => {
+  const flip = () => {
     const r = pet.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     if (still.matches || !document.startViewTransition) { change(!fun, pet); return; }
     const t = document.startViewTransition(() => change(!fun, pet));
     t.ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.5,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
     hop();
-  });
-  const hop = () => lily.animate({ transform: ['none', 'translateY(-7%) rotate(3deg)', 'none', 'translateY(-3%) rotate(-2deg)', 'none'] }, { duration: 700, easing: 'ease-out' });
+  };
+  pet.addEventListener('click', flip);
+  // lily.js says when she has been stroked enough to be really happy
+  pet.addEventListener('joy', () => { if (!fun) flip(); });
+  const hop = () => pet.querySelectorAll('img,canvas').forEach(l => l.animate({ transform: ['none', 'translateY(-7%) rotate(3deg)', 'none', 'translateY(-3%) rotate(-2deg)', 'none'] }, { duration: 700, easing: 'ease-out' }));
 
   /* ---------- the eyes at the top know where Lily is ---------- */
   const hint = $('hint'), eyes = hint.querySelector('svg');

@@ -1,3 +1,4 @@
+/* © 2026 Andrei Dorofte. All rights reserved. */
 // Fine threads run from a word to the words it attends to, then down the page. Many go in, one comes out and underlines the last link.
 // Without this file the page is complete, just still.
 (() => {

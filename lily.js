@@ -1,3 +1,4 @@
+/* © 2026 Andrei Dorofte. All rights reserved. */
 /* Lily answers when you stroke her. It is her own picture, never redrawn: the pixels lean, sway and settle on springs. */
 (() => {
   const pet = document.querySelector('button.lily'), img = pet && pet.querySelector('img');

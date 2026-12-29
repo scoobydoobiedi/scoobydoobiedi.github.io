@@ -8,7 +8,7 @@ The portfolio of Andrei Dorofte. One page of HTML, CSS and JavaScript, with no b
 
 | Version | Live | Where it is kept |
 | --- | --- | --- |
-| 2 | from 29 December 2026 | branch `version-2` |
+| 2, the threads page | from 29 December 2026 | branch `version-2` |
 | 1, the yellow page | 22 to 29 December 2026 | branch `version-1` |
 
 To look at version 1, open the branch `version-1`. To bring it back, make a new commit on `main` that restores its files:
@@ -19,8 +19,23 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
     git commit -m "Bring back version 1"
     git push
 
+### The steps within version 2
+
+| Version | Live from | What changed | Commit |
+| --- | --- | --- | --- |
+| 2.6 | 29 Dec 2026, 19:05 | Light mode on a calmer white, called Cloud | the newest on `version-2` |
+| 2.5 | 29 Dec 2026, 18:54 | All rights reserved | `5fd7952` |
+| 2.4 | 29 Dec 2026, 16:31 | Petting Lily no longer switches fun mode on by accident | `6b8f7f9` |
+| 2.3 | 29 Dec 2026, 16:28 | Lily reacts when you stroke her | `856a811` |
+| 2.2 | 29 Dec 2026, 16:14 | "Serious mode" and the new ending of the rocket film | `4056740` |
+| 2.1 | 29 Dec 2026, 15:31 | Safari no longer darkens the dark page twice | `9f90b50` |
+| 2.0 | 29 Dec 2026, 14:47 | The threads page | `a692395` |
+
+To go back to a step, use the restore commands above with its commit in place of `origin/version-1`.
+
 ## When you edit
 
+- Give the change the next number: add a row to the table above, with the commit of the one before it, and change the number at the top of `index.html`.
 - Raise the `?v=` number on `style.css`, `script.js` and `lily.js` in `index.html` whenever one of them changes, so that no browser mixes old and new files.
 - Keep `photo-sorter/` and the pictures it uses. Links shared on LinkedIn point there.
 

@@ -1,6 +1,7 @@
 /* © 2026 Andrei Dorofte. All rights reserved. */
 @font-face{font-family:Commissioner;src:url(media/commissioner.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--paper:#fff;--dim:#e9ebf6;--ink:#1a1230;--soft:#5d566f;--quiet:#77718a;--thread:#2427c4;--one:#ff5a26;--word:#2427c4;--mark:#ffc917;--g:clamp(24px,7.4vw,136px);--gap:clamp(150px,25vh,290px)}
+/* the light page is a calm, slightly violet white, not a sharp one */
+:root{color-scheme:light dark;--paper:#f4f4f9;--dim:#e3e4f0;--ink:#1a1230;--soft:#5d566f;--quiet:#6b657e;--thread:#2427c4;--one:#ff5a26;--word:#2427c4;--mark:#ffc917;--g:clamp(24px,7.4vw,136px);--gap:clamp(150px,25vh,290px)}
 /* the same page at night: only the colours change */
 @media screen{.dark{--paper:#100b1d;--dim:#1c1530;--ink:#efecf8;--soft:#b3adc6;--quiet:#8e87a4;--thread:#8388ff;--one:#ff6f3f;--word:#a3a7ff;--mark:#7d5c00}}
 [data-head=product]{--mark:#ffb0c8}
@@ -137,7 +138,7 @@ footer h2{font-size:clamp(2.375rem,6vw,7rem);line-height:1.12;letter-spacing:-.0
 }
 /* pet Lily: the first version of this page, with its colours, its bold type and its blocks */
 @media screen{
-.fun{--ink:#1d0f38;--soft:#1d0f38;--quiet:#1d0f38;--dim:#2427c4;--thread:#ff6c3f;--one:#ff6c3f;--word:#2427c4;--g:clamp(20px,4vw,64px);--room:clamp(76px,9vw,136px)}
+.fun{--paper:#fff;--ink:#1d0f38;--soft:#1d0f38;--quiet:#1d0f38;--dim:#2427c4;--thread:#ff6c3f;--one:#ff6c3f;--word:#2427c4;--g:clamp(20px,4vw,64px);--room:clamp(76px,9vw,136px)}
 .fun .hero,.fun main,.fun footer{position:static}
 .fun .hero>*,.fun main>section>*,.fun footer>*{position:relative;z-index:1}
 .fun .hero,.fun footer{background:#ffc917}

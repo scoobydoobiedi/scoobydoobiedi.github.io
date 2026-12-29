@@ -23,7 +23,8 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
 
 | Version | Live from | What changed | Commit |
 | --- | --- | --- | --- |
-| 2.7 | 29 Dec 2026, 19:26 | A link to share for the Collections Chat film | the newest on `version-2` |
+| 2.8 | 29 Dec 2026, 19:31 | Shorter words on the Collections Chat share link | the newest on `version-2` |
+| 2.7 | 29 Dec 2026, 19:24 | A link to share for the Collections Chat film | `78b2cb0` |
 | 2.6 | 29 Dec 2026, 19:05 | Light mode on a calmer white, called Cloud | `1299aa6` |
 | 2.5 | 29 Dec 2026, 18:54 | All rights reserved | `5fd7952` |
 | 2.4 | 29 Dec 2026, 16:31 | Petting Lily no longer switches fun mode on by accident | `6b8f7f9` |

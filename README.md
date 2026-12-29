@@ -23,7 +23,8 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
 
 | Version | Live from | What changed | Commit |
 | --- | --- | --- | --- |
-| 2.9 | 29 Dec 2026, 19:35 | Only the name and one line on the Collections Chat share picture | the newest on `version-2` |
+| 2.10 | 29 Dec 2026, 21:35 | Collections Chat film without the “plain English” line | the newest on `version-2` |
+| 2.9 | 29 Dec 2026, 19:34 | Only the name and one line on the Collections Chat share picture | `e1eb28b` |
 | 2.8 | 29 Dec 2026, 19:30 | Shorter words on the Collections Chat share link | `7c42f29` |
 | 2.7 | 29 Dec 2026, 19:24 | A link to share for the Collections Chat film | `78b2cb0` |
 | 2.6 | 29 Dec 2026, 19:05 | Light mode on a calmer white, called Cloud | `1299aa6` |

@@ -428,7 +428,7 @@
   function dress() {
     root.classList.toggle('dark', night && !fun); root.classList.toggle('fun', fun);
     mode.textContent = night && !fun ? 'Light mode' : 'Dark mode';
-    bar.content = fun ? '#ffc917' : night ? '#100b1d' : '#ffffff';
+    bar.content = fun ? '#ffc917' : night ? '#100b1d' : '#f4f4f9';
     inks();
   }
   // fun mode has its own type and spacing, so everything is measured again, and what you were looking at stays where it was

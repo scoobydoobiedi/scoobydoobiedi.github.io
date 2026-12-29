@@ -459,8 +459,8 @@
     hop();
   };
   pet.addEventListener('click', flip);
-  // lily.js says when she has been stroked enough to be really happy
-  pet.addEventListener('joy', () => { if (!fun) flip(); });
+  // lily.js says when she is being rubbed fast for a long time; ordinary petting never changes the page
+  pet.addEventListener('wild', () => { if (!fun) flip(); });
   const hop = () => pet.querySelectorAll('img,canvas').forEach(l => l.animate({ transform: ['none', 'translateY(-7%) rotate(3deg)', 'none', 'translateY(-3%) rotate(-2deg)', 'none'] }, { duration: 700, easing: 'ease-out' }));
 
   /* ---------- the eyes at the top know where Lily is ---------- */

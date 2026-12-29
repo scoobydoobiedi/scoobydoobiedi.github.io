@@ -83,12 +83,18 @@ void main(){
   const all = Object.values(S);
   const hand = { x: 285, y: 60, on: false, vx: 0, vy: 0, last: 0 };
   let joy = 0, told = false, t = 0, tapping = 0;
+  // petting her never changes the page. Only wild rubbing does: faster than WILD, and kept up for LONG seconds (or a click)
+  const WILD = 1550, LONG = 4;
+  let moved = 0, speed = 0, wild = 0;
 
   function step(dt) {
     t += dt;
     const idle = performance.now() - hand.last > 260, on = hand.on ? 1 : 0;
     if (idle) { hand.vx = hand.vy = 0; joy = Math.max(0, joy - dt * (hand.on ? .16 : .42)); }
     if (joy < .3) told = false;
+    speed += (moved / dt - speed) * Math.min(1, dt * 3); moved = 0;
+    wild = speed > WILD ? wild + dt : Math.max(0, wild - dt * 2);
+    if (wild > LONG) { wild = speed = 0; burst(); pet.dispatchEvent(new Event('wild')); }
     const side = (hand.x - 285) / 200, high = Math.max(0, 1 - hand.y / 210);
     const glee = Math.max(0, joy - .45) / .55;
     // she pushes up into the hand, and tips her head towards it
@@ -146,6 +152,8 @@ void main(){
     ], { duration: 1300 + Math.random() * 500, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => s.remove();
   }
 
+  const burst = () => { for (let i = 0; i < 6; i++) setTimeout(heart, i * 70, true); };
+
   /* ---------- the hand ---------- */
   let drag = 0, before = 0;
   function move(e) {
@@ -161,14 +169,14 @@ void main(){
       hand.vx += (lim(dx / gap) - hand.vx) * .35; hand.vy += (lim(dy / gap) - hand.vy) * .35;
       joy = Math.min(1, joy + far / 1500);
       if (e.buttons) drag += far;
-      gone += far;
+      gone += far; moved += far;
       if (joy > .25 && gone > 260) { gone = 0; heart(); }
-      if (joy === 1 && !told) { told = true; for (let i = 0; i < 6; i++) setTimeout(heart, i * 70, true); pet.dispatchEvent(new Event('joy')); }
+      if (joy === 1 && !told) { told = true; burst(); }
     }
     hand.on = true; hand.x = x; hand.y = y; hand.last = now;
     wake();
   }
-  function off() { hand.on = false; hand.vx = hand.vy = 0; wake(); }
+  function off() { hand.on = false; wild = 0; hand.vx = hand.vy = 0; wake(); }
   pet.addEventListener('pointerdown', e => { drag = 0; if (e.pointerType === 'touch') move(e); });
   pet.addEventListener('pointermove', move, { passive: true });
   ['pointerleave', 'pointercancel'].forEach(n => pet.addEventListener(n, off));

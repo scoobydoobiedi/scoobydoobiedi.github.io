@@ -23,7 +23,8 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
 
 | Version | Live from | What changed | Commit |
 | --- | --- | --- | --- |
-| 2.6 | 29 Dec 2026, 19:05 | Light mode on a calmer white, called Cloud | the newest on `version-2` |
+| 2.7 | 29 Dec 2026, 19:26 | A link to share for the Collections Chat film | the newest on `version-2` |
+| 2.6 | 29 Dec 2026, 19:05 | Light mode on a calmer white, called Cloud | `1299aa6` |
 | 2.5 | 29 Dec 2026, 18:54 | All rights reserved | `5fd7952` |
 | 2.4 | 29 Dec 2026, 16:31 | Petting Lily no longer switches fun mode on by accident | `6b8f7f9` |
 | 2.3 | 29 Dec 2026, 16:28 | Lily reacts when you stroke her | `856a811` |
@@ -37,7 +38,7 @@ To go back to a step, use the restore commands above with its commit in place of
 
 - Give the change the next number: add a row to the table above, with the commit of the one before it, and change the number at the top of `index.html`.
 - Raise the `?v=` number on `style.css`, `script.js` and `lily.js` in `index.html` whenever one of them changes, so that no browser mixes old and new files.
-- Keep `photo-sorter/` and the pictures it uses. Links shared on LinkedIn point there.
+- Keep `photo-sorter/`, `collections-chat/` and the pictures they use. Links shared on LinkedIn and elsewhere point there.
 
 ## Rights
 

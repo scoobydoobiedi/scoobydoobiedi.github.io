@@ -19,5 +19,5 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
 
 ## When you edit
 
-- Raise the `?v=` number on `style.css` and `script.js` in `index.html` whenever either file changes, so that no browser mixes old and new files.
+- Raise the `?v=` number on `style.css`, `script.js` and `lily.js` in `index.html` whenever one of them changes, so that no browser mixes old and new files.
 - Keep `photo-sorter/` and the pictures it uses. Links shared on LinkedIn point there.

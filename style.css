@@ -46,6 +46,7 @@ h1{margin-block:auto;padding-block:48px;font-size:clamp(min(2.375rem,16.5vw),min
 .film{grid-column:1/11;position:relative}
 .note{grid-column:1/8;display:grid;grid-template-columns:3fr 4fr;gap:8px 24px;grid-template-columns:repeat(7,1fr)}
 .note h2{grid-column:1/-1;font-size:clamp(1.75rem,2.7vw,3rem);line-height:1.15;letter-spacing:-.018em}
+.note small{display:inline-block;font-size:max(1rem,.46em);line-height:1.4;font-weight:400;letter-spacing:0;color:var(--soft)}
 .note p{grid-column:1/-1;max-width:34em}
 .right .film{grid-column:3/13}
 .right .note{grid-column:3/10}

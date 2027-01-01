@@ -23,7 +23,8 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
 
 | Version | Live from | What changed | Commit |
 | --- | --- | --- | --- |
-| 2.12 | 30 Dec 2026, 08:32 | No link to the Collections Chat code | the newest on `version-2` |
+| 2.13 | 1 Jan 2027, 03:28 | A blog, with Lily on the title | the newest on `version-2` |
+| 2.12 | 30 Dec 2026, 08:32 | No link to the Collections Chat code | `814d56c` |
 | 2.11 | 29 Dec 2026, 21:34 | Shorter Collections Chat text beside the film | `c725b34` |
 | 2.10 | 29 Dec 2026, 21:33 | Collections Chat film without the “plain English” line | `7d9cd4e` |
 | 2.9 | 29 Dec 2026, 19:34 | Only the name and one line on the Collections Chat share picture | `e1eb28b` |

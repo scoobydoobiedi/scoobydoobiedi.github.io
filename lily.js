@@ -44,7 +44,7 @@ void main(){
     if (gl) return true;
     if (never) return false;
     try { if (ready()) return true; } catch (e) { /* fall through */ }
-    gl = null; never = true; cv.remove();
+    gl = null; never = true; cv.remove(); pet.classList.remove('alive');
     return false;
   }
   function ready() {
@@ -60,19 +60,34 @@ void main(){
     const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.generateMipmap(gl.TEXTURE_2D);
+    lend();
     [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
     ['room', 'hand', 'rub', 'lean', 'ears', 'paws', 'turn', 'tuft', 'brow', 'pant', 'press', 'blush', 'fine'].forEach(k => at[k] = gl.getUniformLocation(prog, k));
     gl.uniform4f(at.room, -SIDE, -UP, IW + 2 * SIDE, IH + UP + DOWN);
     const pc = (v, of) => v / of * 100 + '%';
     Object.assign(cv.style, { left: pc(-SIDE, IW), top: pc(-UP, IH), width: pc(IW + 2 * SIDE, IW), height: pc(IH + UP + DOWN, IH) });
     pet.append(cv);
-    draw(); pet.classList.add('alive');
+    draw();
+    if (!sane()) { lend(); draw(); if (!sane()) return false; }      // one more try, then she stays a still picture
+    pet.classList.add('alive');
     // if the browser takes the canvas away, her still picture comes back
-    cv.addEventListener('webglcontextlost', () => { pet.classList.remove('alive'); cv.remove(); gl = null; never = true; });
+    cv.addEventListener('webglcontextlost', rest);
     return true;
   }
+  function rest() { pet.classList.remove('alive'); cv.remove(); gl = null; never = true; if (wear) wear.style.transform = ''; }
+  // her picture goes to the graphics chip by way of a plain canvas: handed over directly, a browser can lose it on the way
+  function lend() {
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+  }
+  // a chip without her picture paints a black box, and says nothing. So look: her corner must be clear, and her face must have colour
+  const dot = new Uint8Array(4);
+  function sane() {
+    const see = (x, y) => { gl.readPixels(Math.round((x + SIDE) / (IW + 2 * SIDE) * cv.width), Math.round((1 - (y + UP) / (IH + UP + DOWN)) * cv.height), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, dot); return dot; };
+    return see(5, 5)[3] < 60 && [[300, 60], [233, 213], [390, 201], [250, 180]].some(([x, y]) => { const d = see(x, y); return d[3] > 200 && d[0] + d[1] + d[2] > 90; });
+  }
+  let looked = 0;
+  function check(now) { if (gl && now - looked > 400) { looked = now; if (!sane()) { lend(); draw(); if (!sane()) rest(); } } }
 
   /* ---------- springs ---------- */
   const spring = (k, c) => ({ x: 0, v: 0, to: 0, k, c });
@@ -133,7 +148,8 @@ void main(){
     if (!gl) return;
     let dt = Math.min(.05, (now - then) / 1000 || .016); then = now;
     for (let n = Math.ceil(dt / .009), i = 0; i < n; i++) step(dt / n);
-    draw();
+    draw(); check(now);
+    if (!gl) return;
     const settled = !hand.on && joy === 0 && tapping < .01 && all.every(s => Math.abs(s.x) < .02 && Math.abs(s.v) < .05);
     if (settled) { all.forEach(s => { s.x = s.v = 0; }); tapping = 0; draw(); return; }
     frame = requestAnimationFrame(loop);
@@ -191,6 +207,7 @@ void main(){
   // something lands on her: her head dips, she blushes, and a heart comes out
   pet.addEventListener('gift', () => { if (!start()) return; joy = Math.max(joy, .7); S.press.v += 190; heart(true); wake(); });
   addEventListener('resize', wake);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && gl) { looked = 0; wake(); } });
   img.draggable = false;
   // get her ready just before she comes into view, so the first stroke is instant
   new IntersectionObserver((v, o) => { if (v[0].isIntersecting) { o.disconnect(); img.decode().then(start, () => {}); } }, { rootMargin: '400px' }).observe(pet);

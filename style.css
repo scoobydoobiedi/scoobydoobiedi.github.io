@@ -238,6 +238,7 @@ footer h2{font-size:clamp(2.375rem,6vw,7rem);line-height:1.12;letter-spacing:-.0
 /* on a phone she sits by the edge, so the circle turns to the open side */
 @media (max-width:560px){.ring{--r:calc(var(--w)*.5 + 57px)}.thing{--a:-202deg}.thing:nth-child(2){--a:-174deg}.thing:nth-child(3){--a:-147deg}.thing:nth-child(4){--a:-119deg}.thing:nth-child(5){--a:-92deg}.thing:nth-child(6){--a:-64deg}}
 @media (prefers-reduced-motion:reduce){.cooking .flick,.cooking .bit,.sushi .nigiri{animation:none}.cooking .bit:first-child{opacity:1;transform:translateY(-40px) rotate(-8deg)}.cooking .bit:nth-child(2){opacity:1;transform:translate(8px,-115px) rotate(8deg)}.thing,.open .thing,.thing svg{transition:none}}
+.to-game{margin:clamp(20px,2.4vw,36px) 0 0}.to-game button{min-height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:clamp(1.125rem,1.35vw,1.3125rem);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .posts{margin-top:clamp(90px,15vh,170px);display:grid;gap:clamp(90px,15vh,160px)}
 .lily-intro{margin-top:clamp(64px,10vh,120px);scroll-margin-top:48px}
 .lily-intro h2{font-size:clamp(1.625rem,2.5vw,2.5rem);line-height:1.2;letter-spacing:-.016em;font-weight:350}

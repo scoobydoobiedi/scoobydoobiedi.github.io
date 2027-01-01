@@ -107,4 +107,9 @@
   document.getElementById('mode').addEventListener('click', () => { if (calm.matches) again(); });
   // the circle peeks out once when the page opens, so people know it is there
   if (!calm.matches) setTimeout(() => { if (touched || scrollY > 40) return; open(true); setTimeout(() => { if (!touched) open(false); }, 1500); }, 2500);
+
+  // the game is its own small file, fetched only when someone wants to play
+  const game = () => import('./game.js?v=19'), start = document.getElementById('play');
+  start.addEventListener('pointerenter', game, { once: true });
+  start.addEventListener('click', () => game().then(g => g.default()));
 })();

@@ -23,7 +23,8 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
 
 | Version | Live from | What changed | Commit |
 | --- | --- | --- | --- |
-| 2.14 | 1 Jan 2027, 13:24 | Lily dresses up on the blog, and opens it as Neo | the newest on `version-2` |
+| 2.15 | 1 Jan 2027, 13:35 | Lily’s mandarin game on the blog | the newest on `version-2` |
+| 2.14 | 1 Jan 2027, 13:24 | Lily dresses up on the blog, and opens it as Neo | `7d69a49` |
 | 2.13 | 1 Jan 2027, 03:28 | A blog, with Lily on the title | `54c1d83` |
 | 2.12 | 30 Dec 2026, 08:32 | No link to the Collections Chat code | `814d56c` |
 | 2.11 | 29 Dec 2026, 21:34 | Shorter Collections Chat text beside the film | `c725b34` |

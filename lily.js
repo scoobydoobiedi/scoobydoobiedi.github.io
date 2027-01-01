@@ -5,7 +5,7 @@
   if (!img) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const IW = 480, IH = 404, SIDE = 40, UP = 60, DOWN = 14;      // the picture, and the room to move around it
-  const cv = document.createElement('canvas'), shades = pet.querySelector('.shades');
+  const cv = document.createElement('canvas'), wear = pet.querySelector('.wear');
   let gl, at = {}, frame = 0, then = 0, never = false;
 
   const VERT = `#version 300 es
@@ -122,10 +122,9 @@ void main(){
     gl.uniform1f(at.turn, S.turn.x * m); gl.uniform1f(at.tuft, S.tuft.x * m); gl.uniform1f(at.brow, S.brow.x * m); gl.uniform1f(at.press, S.press.x * m);
     gl.uniform1f(at.pant, (1 + Math.sin(t * 24)) * 2.6 * Math.min(1, joy * 1.5) * m); gl.uniform1f(at.blush, S.blush.x);
     gl.uniform1f(at.fine, Math.max(0, Math.log2((IW + 2 * SIDE) / w) - .5));
-    if (shades) { // on the blog she wears glasses: they ride on her head, wherever it goes
-      const near = Math.exp(-((301 - hand.x) ** 2 + (172 - hand.y) ** 2) / 2600);
-      const x = S.leanX.x + 158 * S.turn.x + S.rubX.x * near, y = S.leanY.x + 16 * S.turn.x + .57 * S.press.x + S.rubY.x * near, k = img.clientWidth / IW * m;
-      shades.style.translate = `${x * k}px ${y * k}px`; shades.style.rotate = S.turn.x * m + 'rad';
+    if (wear) { // on the blog she wears things: they turn with her head, about the same point the picture does
+      const near = .8 * Math.exp(-((295 - hand.x) ** 2 + (120 - hand.y) ** 2) / 6000), k = img.clientWidth / IW * m;
+      wear.style.transform = `translate(${(S.leanX.x + S.rubX.x * near) * k}px,${(S.leanY.x + .8 * S.press.x + S.rubY.x * near) * k}px) rotate(${S.turn.x * m}rad)`;
     }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -189,6 +188,8 @@ void main(){
   pet.addEventListener('pointerup', e => { if (e.pointerType === 'touch') off(); });
   // stroking her with the button held down is not a click
   pet.addEventListener('click', e => { if (drag > 60) { e.stopImmediatePropagation(); drag = 0; } }, true);
+  // something lands on her: her head dips, she blushes, and a heart comes out
+  pet.addEventListener('gift', () => { if (!start()) return; joy = Math.max(joy, .7); S.press.v += 190; heart(true); wake(); });
   addEventListener('resize', wake);
   img.draggable = false;
   // get her ready just before she comes into view, so the first stroke is instant

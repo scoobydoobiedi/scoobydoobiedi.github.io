@@ -23,7 +23,8 @@ To look at version 1, open the branch `version-1`. To bring it back, make a new 
 
 | Version | Live from | What changed | Commit |
 | --- | --- | --- | --- |
-| 2.16 | 1 Jan 2027, 17:08 | Fix: Lily could turn into a black box | the newest on `version-2` |
+| 2.17 | 1 Jan 2027, 23:16 | One article taken off the blog | the newest on `version-2` |
+| 2.16 | 1 Jan 2027, 17:08 | Fix: Lily could turn into a black box | `2b508a6` |
 | 2.15 | 1 Jan 2027, 13:35 | Lily’s mandarin game on the blog | `c4a5c0e` |
 | 2.14 | 1 Jan 2027, 13:24 | Lily dresses up on the blog, and opens it as Neo | `7d69a49` |
 | 2.13 | 1 Jan 2027, 03:28 | A blog, with Lily on the title | `54c1d83` |
